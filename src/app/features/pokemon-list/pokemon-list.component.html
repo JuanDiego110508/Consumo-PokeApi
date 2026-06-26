@@ -1,0 +1,34 @@
+<h1 class="title">Lista de Pokemones RXJS</h1>
+
+<div class="message" *ngIf="loading">
+    Cargando pokemon...
+</div>
+
+<div class="message-error" *ngIf="error">
+    {{ error }}
+</div>
+
+<div class="pokemon-container">
+    <div class="pokemon-card" *ngFor="let pokemon of pokemons">
+    
+        <img class="pokemon-image" [src]="pokemon.image" alt="pokemon.name">
+    
+        <h2>{{ pokemon.name }}</h2>
+        
+        <div class="pokemon-info"> 
+            <p>ID: {{ pokemon.id }}</p>
+
+            <p>Experiencia Base: {{ pokemon.baseExperience }}</p>
+    
+            <p>
+                Tipos:
+                {{ pokemon.types.join(', ') }}
+            </p>
+    
+            <p>
+                Habilidades:
+                {{ pokemon.abilities.join(', ') }}
+            </p>
+        </div>
+    </div>
+</div>
