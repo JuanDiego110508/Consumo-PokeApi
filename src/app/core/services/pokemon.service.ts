@@ -22,8 +22,8 @@ export class PokemonService {
      * Obtiene el listado inicial de Pokémon y luego realiza una petición por
      * cada elemento para recuperar sus detalles completos.
      */
-    getPokemons(): Observable<Pokemon[]> {
-        return this.http.get<PokemonListResponse>(`${this.apiUrl}?limit=20&offset=0`).pipe(
+    getPokemons(offset: number = 0): Observable<{pokemons: Pokemon[]; total: number;}> {
+        return this.http.get<PokemonListResponse>(`${this.apiUrl}?limit=20&offset=${offset}`).pipe(
             switchMap(response => {
                 const request = response.results.map(pokemon => 
                     this.http.get<PokemonDetail>(pokemon.url).pipe(
@@ -37,7 +37,12 @@ export class PokemonService {
                         }))
                     )
                 );
-                return forkJoin(request);
+                return forkJoin(request).pipe(
+                    map(pokemons => ({
+                        pokemons,
+                        total: response.count
+                    }))
+                )
             })
         );
     }

@@ -23,16 +23,24 @@ export class PokemonListComponent implements OnInit {
   /** Mensaje mostrado cuando ocurre un error en la carga. */
   error: string = '';
 
+  currentPage: number = 1;
+
+  limit: number = 20;
+
+  totalPages: number = 0;
+
   constructor(private pokemonService: PokemonService) {}
 
-  /**
-   * Al inicializar el componente, solicita los Pokémon al servicio y
-   * actualiza el estado de carga o error según corresponda.
-   */
-  ngOnInit(): void {
-    this.pokemonService.getPokemons().subscribe({
+  loadPokemons(): void {
+    const offset = (this.currentPage - 1) * this.limit;
+
+    this.loading = true;
+    this.error = '';
+
+    this.pokemonService.getPokemons(offset).subscribe({
       next: response => {
-        this.pokemons = response;
+        this.pokemons = response.pokemons;
+        this.totalPages = Math.ceil(response.total / this.limit);
         this.loading = false;
       },
       error: error => {
@@ -42,4 +50,23 @@ export class PokemonListComponent implements OnInit {
       }
     });
   }
+
+  previousPage(): void {
+    if (this.currentPage > 1) {
+      this.currentPage--;
+      this.loadPokemons();
+    }
+  }
+
+  nextPage(): void {
+    if (this.currentPage < this.totalPages) {
+      this.currentPage++;
+      this.loadPokemons();
+    }
+  }
+
+  ngOnInit(): void {
+    this.loadPokemons();
+  }
+
 }

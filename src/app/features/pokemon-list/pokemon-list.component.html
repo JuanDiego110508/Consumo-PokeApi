@@ -1,5 +1,19 @@
 <h1 class="title">Lista de Pokemones RXJS</h1>
 
+<div class="pagination">
+
+    <button (click)="previousPage()" [disabled]="currentPage === 1">
+        ← Anterior
+    </button>
+
+    <span>Página {{ currentPage }} de {{ totalPages }}</span>
+
+    <button (click)="nextPage()" [disabled]="currentPage === totalPages">
+        Siguiente →
+    </button>
+
+</div>
+
 <div class="message" *ngIf="loading">
     Cargando pokemon...
 </div>
@@ -31,4 +45,18 @@
             </p>
         </div>
     </div>
+</div>
+
+<div class="pagination">
+
+    <button (click)="previousPage()" [disabled]="currentPage === 1">
+        ← Anterior
+    </button>
+
+    <span>Página {{ currentPage }} de {{ totalPages }}</span>
+
+    <button (click)="nextPage()" [disabled]="currentPage === totalPages">
+        Siguiente →
+    </button>
+
 </div>
